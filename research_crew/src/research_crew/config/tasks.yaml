@@ -1,0 +1,25 @@
+gather_data:
+  description: >
+    Given the user's request: '{query}'
+    Use your search and data tools to find the exact raw data needed to answer this request. 
+    If the user asks for multiple companies and specific years (like 2019 income), execute searches for each requirement.
+  expected_output: >
+    A concise bulleted list of raw facts and figures extracted. Keep it extremely brief to save context window space. Do not formulate conclusions.
+  agent: data_gatherer
+
+analyze_data:
+  description: >
+    Based on the raw data extracted, answer the analytical portion of the user's request: '{query}'
+    Compare the numbers directly. Identify discrepancies, winners, or trends as requested.
+  expected_output: >
+    A short analysis pointing out the direct numerical or factual differences. Explain clearly which company fits the requested criteria (e.g. highest income).
+  agent: financial_analyst
+
+generate_report:
+  description: >
+    Compile the findings into a final, professional presentation based on the user's original query: '{query}'
+    Ensure the differences are highlighted clearly.
+    CRITICAL: If the previous agents indicated that the necessary data could not be found or the query is irrelevant to Yahoo Finance, DO NOT generate a structured report like Introduction, Analysis, and Conclusion. Just output a single short sentence stating I am here to help you with financial data.
+  expected_output: >
+    A very clean, well-formatted markdown report containing the final answer to the query (no more than 3 paragraphs), OR a single short sentence if the data was unavailable.
+  agent: report_writer
